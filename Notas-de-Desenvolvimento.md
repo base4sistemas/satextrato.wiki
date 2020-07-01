@@ -18,7 +18,7 @@ deps =
 commands = py.test --basetemp"{envtmpdir}" {posargs}
 ```
 
-Isso funcionou usando **tox** versão 3.16.0 e **pytest* versão 5.4.3.
+Isto funciona usando **tox** versão 3.16.0 e **pytest** versão 5.4.3.
 
 Se você conhece uma maneira mais fácil de resolver essa situação específica,
 por favor, ensine editando esta página.
