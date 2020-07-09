@@ -15,7 +15,7 @@ changedir = tests
 deps =
     --editable=file:///{toxinidir}/../pyescpos
     pytest
-commands = py.test --basetemp"{envtmpdir}" {posargs}
+commands = pytest --basetemp"{envtmpdir}" {posargs}
 ```
 
 Isto funciona usando **tox** versão 3.16.0 e **pytest** versão 5.4.3.
