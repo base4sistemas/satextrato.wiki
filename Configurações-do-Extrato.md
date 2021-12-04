@@ -223,7 +223,7 @@ Varíável de Ambiente | Valor Padrão | Comentários
 --- | --- | ---
 `SATEXTRATO_CONFIG_DIR` | `~/.satextrato` | Caminho onde deve ser encontrado ou gravado o arquivo de configurações.
 `SATEXTRATO_CONFIG_FILENAME` | `satextrato.ini` | Nome do arquivo de configurações.
-`SATEXTRATO_UNIDECODE_VALUES_ON_PY2` | `t` | Determina se os valores das configurações deverão ser transliterados (via `Unidecode <https://pypi.org/project/Unidecode/>`_) quando estiver executando sob Python 2. O valor desta variável deverá ser `y`, `yes`, `t`, `true`, `on` ou `1` para ser considerado verdadeiro (`True`) e só terá efeito quando estiver executando sob Python 2.
+`SATEXTRATO_UNIDECODE_VALUES_ON_PY2` | `t` | Determina se os valores das configurações deverão ser transliterados (via [Unidecode](https://pypi.org/project/Unidecode/) quando estiver executando sob Python 2. O valor desta variável deverá ser `y`, `yes`, `t`, `true`, `on` ou `1` para ser considerado verdadeiro (`True`) e só terá efeito quando estiver executando sob Python 2.
 `SATEXTRATO_SECAO_CUPOM` | `cupom` | Nome da seção que contém as configurações do cupom.
 `SATEXTRATO_SECAO_RODAPE` | `rodape` | Nome da seção que contém as configurações do rodapé.
 `SATEXTRATO_SECAO_CODE128` | `code128` | Nome da seção que contém as configurações do Code128.
