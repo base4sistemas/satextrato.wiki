@@ -6,4 +6,4 @@ Bem-vindo ao Wiki do **Projeto SATExtrato**.
 ## Legados
 
 * [[Configurações do Extrato (até a versão 0.3)]]
-* [[Configurações do Extrato (até versão 0.2)]]
+* [[Configurações do Extrato (até a versão 0.2)]]
