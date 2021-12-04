@@ -30,12 +30,12 @@ Para carregar as configurações a partir de um caminho específico, faça:
 
 ```python
 from satextrato import config
-conf = config.carregar('/caminho/para/arquivo.ini')
+conf = config.carregar(arquivo='/caminho/para/arquivo.ini')
 ```
 
 Se o arquivo `/caminho/para/arquivo.ini` não existir, durante o carregamento
 o arquivo especificado será criado com as configurações padrão. Abaixo, o
-conteúdo de um arquivo de configurações com os valores padrão.:
+conteúdo de um arquivo de configurações com os valores padrão:
 
 ```ini
 [cupom]
@@ -157,9 +157,18 @@ Para salvar as configurações faça:
 
 ```python
 from satextrato import config
-conf = config.carregar()
+conf = config.carregar()  # retorna um objeto collections.namedtuple
 
-# o objeto <conf> são instâncias de collections.namedtuple 
+# objetos namedtuple são imutáveis, para modificar os atributos é preciso
+# usar o método _replace() que retorna um novo objeto namedtuple:
+conf = conf._replace(
+        rodape=conf.rodape._replace(
+                esquerda='Novo Texto Esquerda',
+                direita='Novo Texto Direita'
+            )
+    )
+
+# salva as configurações modificadas
 config.salvar(conf, arquivo='/caminho/para/arquivo.ini')
 ```
 
@@ -171,9 +180,9 @@ Quando você invoca as funções `satextrato.config.carregar()` ou
 
 ```python
 from satextrato import config
-conf = config.padrao()  # resulta <satextrato.config.Configuracoes>
+conf = config.padrao()  # retorna um objeto satextrato.config.Configuracoes
 
-conf.cupom  # <satextrato.config.Cupom>
+conf.cupom  # satextrato.config.Cupom
 conf.cupom.itens_modo_condensado  # bool
 conf.cupom.exibir_nome_consumidor  # bool
 conf.cupom.avancar_linhas  # int
@@ -181,11 +190,11 @@ conf.cupom.cortar_documento  # bool
 conf.cupom.cortar_parcialmente  # bool
 conf.cupom.cortar_avanco  # int
 
-conf.rodape  # <satextrato.config.Rodape>
+conf.rodape  # satextrato.config.Rodape
 conf.rodape.esquerda  # str
 conf.rodape.direita  # str
 
-conf.code128  # <satextrato.config.Code128>
+conf.code128  # satextrato.config.Code128
 conf.code128.ignorar  # bool
 conf.code128.altura  # int
 conf.code128.quebrar  # bool
@@ -193,7 +202,7 @@ conf.code128.quebrar_partes  # tuple(int, ...)
 conf.code128.truncar  # bool
 conf.code128.truncar_tamanho  # int
 
-conf.qrcode  # <satextrato.config.QRCode>
+conf.qrcode  # satextrato.config.QRCode
 conf.qrcode.tamanho_modulo  # int
 conf.qrcode.nivel_correcao  # str
 conf.qrcode.nome_aplicativo  # str
