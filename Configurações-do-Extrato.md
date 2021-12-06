@@ -109,6 +109,7 @@ Opção | Tipo | Comentários
 `altura` | `int`  | Determina a altura das barras. Para saber o significado desse valor, consulte a documentação da `PyESCPOS`.
 `quebrar` | `bool` | Indica se o código de barras deverá ser quebrado em partes. Mais detalhes abaixo.
 `quebrar_partes` | `str`  | Lista de tamanhos para quebra do código de barras. Mais detalhes abaixo.
+`pular_linha_entre_partes` | `bool` | Indica se deve ser pulada uma linha (*line feed*) entre cada parte do Code128.
 `truncar` | `bool` | Indica se o código de barras deverá ser truncado ao invés de ser quebrado. Um código truncado irá renderizar apenas um número especificado de dígitos da chave de acesso.
 `truncar_tamanho` | `int` | Se for para truncar, esta propriedade indica quantos digitos da chave de acesso serão considerados na impressão do código.
 
@@ -131,6 +132,12 @@ Truncar é uma opção que lhe permitirá imprimir o código de barras contendo
 apenas parte dos dígitos da chave de acesso. Truncar tem precedência sobre a
 quebra, o que significa que, se a opção `truncar` estiver ligada, então a
 opção para quebra será ignorada.
+
+Algumas impressoras, ao renderizar um código de barras Code128, realizam um
+avanço (*line feed*) automático. Outras impressoras não tem esse comportamento, o
+que acaba deixando as partes do Code128 sem nenhum espaço entre elas. Ligar ou
+desligar a opção `pular_linha_entre_partes` lhe permite algum controle sobre
+essa característica.
 
 ## Seção `qrcode`
 
